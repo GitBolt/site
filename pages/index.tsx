@@ -12,7 +12,7 @@ const aerospace: CardData[] = [
     logo: '/logos/dpi.png',
     title: 'Resonance',
     subtitle: 'rotating detonation rocket engine · founder',
-    description: 'Founded Detonation Propulsion at Illinois, where I lead a 15+ person student team building Resonance: a liquid-oxygen / liquid-methane rotating detonation rocket engine (RDRE). I led system sizing and the fluid architecture across feed, purge, ignition, and cooling. It’s sized for the 2 kN class and hasn’t fired yet, so detonation and thrust are still to be demonstrated.',
+    description: 'Founded Detonation Propulsion at Illinois and lead the development of Resonance, a 2 kN-class liquid-oxygen / liquid-methane rotating detonation rocket engine. I lead system sizing and fluid architecture across feed, purge, ignition, and cooling.',
     links: [
       { label: 'Resonance project', href: 'https://www.rdrelab.com/project' },
       { label: 'Detonation Propulsion at Illinois', href: 'https://www.rdrelab.com' },
