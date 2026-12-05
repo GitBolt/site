@@ -29,7 +29,17 @@ type CardVideoMedia = SharedCardMedia & {
   captions: string;
 };
 
-export type CardMedia = CardImageMedia | CardVideoMedia;
+// A silent clip that plays like a moving image: no sound, so no captions track.
+type CardLoopMedia = SharedCardMedia & {
+  type: 'loop';
+  poster: string;
+  width: number;
+  height: number;
+};
+
+export type CardMedia = CardImageMedia | CardVideoMedia | CardLoopMedia;
+
+export type CardStat = { value: string; label: string };
 
 export type CardData = {
   logo: string;
@@ -37,10 +47,45 @@ export type CardData = {
   subtitle: string;
   description: string;
   links: CardLink[];
+  stats?: CardStat[];
   media?: CardMedia[];
 };
 
 type ModalDialogElement = HTMLDialogElement & { showModal: () => void };
+
+const LoopVideo = function LoopVideo({ item }: { item: CardLoopMedia }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    // Play only while on screen, so a closed or scrolled-away panel costs nothing.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => undefined);
+      else video.pause();
+    }, { threshold: 0.25 });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <span className={styles.mediaVisual}>
+      <video
+        ref={videoRef}
+        className={styles.mediaLoop}
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster={item.poster}
+        aria-label={item.alt}
+      >
+        <source src={item.src} type="video/mp4" />
+      </video>
+    </span>
+  );
+};
 
 const Media = function Media({ item }: { item: CardMedia }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -78,23 +123,36 @@ const Media = function Media({ item }: { item: CardMedia }) {
     window.requestAnimationFrame(() => triggerRef.current?.focus());
   };
 
-  const content = item.type === 'video' ? (
-    <video controls playsInline preload="none" poster={item.poster} aria-label={item.alt}>
-      <source src={item.src} type="video/mp4" />
-      <track kind="captions" src={item.captions} srcLang="en" label="English" />
-    </video>
-  ) : (
-    <span className={styles.mediaVisual}>
-      <Image
-        src={item.src}
-        alt={item.alt}
-        fill
-        sizes="(max-width: 400px) 82vw, (max-width: 800px) 320px, 300px"
-        className={styles.mediaImage}
-        style={{ objectPosition: item.position }}
-      />
-    </span>
-  );
+  // Size the full-screen view from the media's own shape, so the frame hugs it exactly.
+  const fullScreenFit = item.type === 'video' ? undefined : {
+    width: `min(calc(100vw - 48px), ${item.width}px, calc((100dvh - 116px) * ${(item.width / item.height).toFixed(4)}))`,
+    height: 'auto',
+  };
+
+  let content;
+  if (item.type === 'video') {
+    content = (
+      <video controls playsInline preload="none" poster={item.poster} aria-label={item.alt}>
+        <source src={item.src} type="video/mp4" />
+        <track kind="captions" src={item.captions} srcLang="en" label="English" />
+      </video>
+    );
+  } else if (item.type === 'loop') {
+    content = <LoopVideo item={item} />;
+  } else {
+    content = (
+      <span className={styles.mediaVisual}>
+        <Image
+          src={item.src}
+          alt={item.alt}
+          fill
+          sizes="(max-width: 400px) 82vw, (max-width: 800px) 320px, 300px"
+          className={styles.mediaImage}
+          style={{ objectPosition: item.position }}
+        />
+      </span>
+    );
+  }
 
   return (
     <figure className={styles.mediaItem}>
@@ -141,20 +199,38 @@ const Media = function Media({ item }: { item: CardMedia }) {
             type="button"
             className={styles.lightboxClose}
             onClick={closeLightbox}
-            aria-label="Close full-screen image"
+            aria-label="Close full-screen view"
           >
             <span aria-hidden="true">×</span>
           </button>
           <figure className={styles.lightboxContent}>
-            <Image
-              src={item.src}
-              alt={item.alt}
-              width={item.width}
-              height={item.height}
-              sizes="(max-width: 800px) 94vw, 90vw"
-              quality={90}
-              loading="eager"
-            />
+            {item.type === 'loop' ? (
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                poster={item.poster}
+                width={item.width}
+                height={item.height}
+                style={fullScreenFit}
+                aria-label={item.alt}
+              >
+                <source src={item.src} type="video/mp4" />
+              </video>
+            ) : (
+              <Image
+                src={item.src}
+                alt={item.alt}
+                width={item.width}
+                height={item.height}
+                sizes="(max-width: 800px) 94vw, 90vw"
+                quality={90}
+                loading="eager"
+                style={fullScreenFit}
+              />
+            )}
             <figcaption id={captionId}>{item.caption}</figcaption>
           </figure>
         </dialog>,
@@ -213,6 +289,16 @@ const Panel = function Panel({
         <div ref={surfaceRef} className={styles.panelSurface}>
           <div className={styles.cardCopy}>
             <p>{card.description}</p>
+            {card.stats && card.stats.length > 0 && (
+              <ul className={styles.statGrid}>
+                {card.stats.map((stat) => (
+                  <li key={stat.label}>
+                    <span className={styles.statValue}>{stat.value}</span>
+                    <span className={styles.statLabel}>{stat.label}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             {card.links.length > 0 && (
               <div className={styles.cardLinks}>
                 {card.links.map((link) => (

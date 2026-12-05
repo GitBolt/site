@@ -3,7 +3,6 @@ import Image from 'next/image';
 import styles from '@/styles/Index.module.scss';
 import { Footer } from '@/components/Footer';
 import { CardData, CardGrid } from '@/components/ExpandableCard';
-import { Arrow } from '@/components/Arrow';
 import type { NextPage } from 'next';
 import { PageHead } from '@/components/Head';
 
@@ -12,25 +11,31 @@ const aerospace: CardData[] = [
     logo: '/logos/dpi.png',
     title: 'Resonance',
     subtitle: 'rotating detonation rocket engine · founder',
-    description: 'Founded Detonation Propulsion at Illinois and lead the development of Resonance, a 2 kN-class liquid-oxygen / liquid-methane rotating detonation rocket engine. I lead system sizing and fluid architecture across feed, purge, ignition, and cooling.',
+    description: 'Founded Detonation Propulsion at Illinois and lead the development of Resonance, a 2 kN-class liquid-oxygen / liquid-methane rotating detonation rocket engine. I own the architecture and work across the design with the team: a 48-element injector tuned with OpenFOAM spray CFD, water-cooled copper walls checked with FEA, a hydrogen-oxygen torch igniter, and the engine CAD. The engine went through its preliminary design review in December 2026.',
+    stats: [
+      { value: '~340', label: 'cloud simulation runs' },
+      { value: '18', label: 'engineering studies written up' },
+      { value: '2,670 m/s', label: 'detonation wave held in the 3D model' },
+    ],
     links: [
-      { label: 'Resonance project', href: 'https://www.rdrelab.com/project' },
+      { label: 'full engineering showcase', href: 'https://www.rdrelab.com/showcase' },
       { label: 'Detonation Propulsion at Illinois', href: 'https://www.rdrelab.com' },
     ],
     media: [
       {
-        src: '/media/projects/resonance-gen1-cad.jpg',
-        width: 1770,
-        height: 1344,
-        alt: 'Exploded CAD view of the Resonance Gen 1 rotating detonation engine assembly',
-        caption: 'Resonance Gen 1 · exploded engine CAD',
+        src: '/media/resonance/engine-render.webp', width: 1600, height: 900, alt: 'Render of the assembled Resonance engine with its propellant and water lines', caption: 'Resonance · assembled engine render',
       },
       {
-        src: '/media/projects/resonance-gen1-pid.jpg',
-        width: 1888,
-        height: 1622,
-        alt: 'Resonance Gen 1 propulsion and cooling system piping and instrumentation diagram',
-        caption: 'Resonance Gen 1 · fluid-system P&ID',
+        src: '/media/resonance/detonation-three-waves-temperature.mp4', type: 'loop', poster: '/media/resonance/detonation-three-waves-temperature.webp', width: 1280, height: 680, alt: 'Simulation of three detonation waves circling the annular chamber, coloured by gas temperature', caption: '3D simulation · three detonation waves circling the chamber',
+      },
+      {
+        src: '/media/resonance/injector-spray-single-element.mp4', type: 'loop', poster: '/media/resonance/injector-spray-single-element.webp', width: 1280, height: 720, alt: 'Spray simulation of liquid oxygen and liquid methane jets meeting and atomising at one injector element', caption: 'Spray CFD · LOX and methane jets at one injector element',
+      },
+      {
+        src: '/media/projects/resonance-gen1-pid.jpg', width: 1888, height: 1622, alt: 'Resonance Gen 1 propulsion and cooling system piping and instrumentation diagram', caption: 'Resonance Gen 1 · fluid-system P&ID',
+      },
+      {
+        src: '/media/resonance/pdr-review.jpg', width: 1600, height: 1015, alt: 'A team member presenting the injector at the Resonance preliminary design review, with me marked at the review table', caption: 'Preliminary design review · December 2026',
       },
     ],
   },
@@ -54,38 +59,25 @@ const aerospace: CardData[] = [
   {
     logo: '/logos/lri.png',
     title: 'Liquid Rocketry at Illinois',
-    subtitle: 'liquid rocket engine · built + hotfired',
-    description: 'Built and tested feed-system hardware for RAND-E, our student-developed liquid bipropellant rocket engine test-stand. Contributed to tube fabrication, plumbing, water-flow, cold-flow, and hotfire operations. Also rebuilt the team website and later served as the team\'s Administrative Director.',
+    subtitle: 'RAND-E feed system · build to cold flow',
+    description: 'Built and tested the feed system for RAND-E, our IPA/LOX liquid bipropellant engine test stand. I cut, bent and flared tubing, oxygen-cleaned wetted parts, installed valves and pneumatic actuators to torque, and remade fittings until every section passed bubble and pressure-decay leak checks. I also rebuilt the team website and served as Administrative Director.',
     links: [
       { label: 'team website', href: 'https://www.liquidrocket.org' },
-      { label: 'may 2026 hotfire', href: 'https://www.linkedin.com/posts/liquid-rocket-illinois_on-sunday-may-3rd-lri-had-our-first-hotfire-activity-7460779425371037697-9cob' },
     ],
     media: [
       {
-        src: '/media/lri/overture-hotfire.mp4',
+        src: '/media/lri/rande-cold-flow.mp4',
         type: 'video',
-        poster: '/media/lri/overture-hotfire-poster.jpg',
-        captions: '/captions/overture-hotfire.vtt',
-        alt: 'Overture Mk1 engine firing on the test stand during its first hotfire',
-        caption: 'Overture Mk1 · first hotfire · May 3, 2026',
+        poster: '/media/lri/rande-cold-flow-poster.jpg',
+        captions: '/captions/rande-cold-flow.vtt',
+        alt: 'The RAND-E feed system venting during a cold-flow test',
+        caption: 'RAND-E cold-flow test · Apr. 14, 2026',
       },
       {
-        src: '/media/lri/overture-cold-flow.mp4',
-        type: 'video',
-        poster: '/media/lri/overture-cold-flow-poster.jpg',
-        captions: '/captions/overture-cold-flow.vtt',
-        alt: 'Overture Mk1 feed system during a cold-flow test',
-        caption: 'Overture Mk1 Engine · cold-flow test · Apr. 14, 2026',
+        src: '/media/lri/rande-feed-panel.jpg', width: 1300, height: 1141, alt: 'RAND-E feed panel with valves, pneumatic actuators and tubing on the test stand', caption: 'RAND-E feed panel · valves, actuators and tubing',
       },
       {
-        src: '/media/lri/overture-hotfire.jpg',
-        width: 1600,
-        height: 780,
-        alt: 'Overture Mk1 engine firing on the test stand',
-        caption: 'Overture Mk1 Engine · first hotfire · May 3, 2026',
-      },
-      {
-        src: '/media/lri/overture-engine.jpg', width: 1600, height: 1200, alt: 'Overture Mk1 liquid rocket engine', caption: 'Overture Mk1 engine hardware',
+        src: '/media/lri/rande-water-flow-checks.jpg', width: 1536, height: 899, alt: 'Team members running pre-test checks during a RAND-E water flow test', caption: 'Pre-test checks during a RAND-E water flow test',
       },
     ],
   },
@@ -93,7 +85,7 @@ const aerospace: CardData[] = [
     logo: '/logos/quadcopter.jpg',
     title: 'Carbon-fiber quadcopter',
     subtitle: 'personal build · 2 kg · flight tested',
-    description: 'Built a roughly 2 kg carbon-fiber quadcopter. Integrated the airframe, motors, power supply, radio, and flight-control systems before iterating through bench and outdoor flight tests.',
+    description: 'Built a roughly 2 kg carbon-fiber quadcopter: integrated the airframe, motors, power, radio and flight controller, configured it with ArduPilot over MAVLink, then iterated through bench and outdoor flight tests.',
     links: [],
     media: [
       {
@@ -111,21 +103,40 @@ const aerospace: CardData[] = [
         alt: 'The carbon-fiber quadcopter hovering during a night flight test',
         caption: 'Night flight test · Feb. 27, 2026',
       },
+      {
+        src: '/media/drone/quadcopter-workshop-build.jpg', width: 1542, height: 1508, alt: 'The bare carbon-fiber quadcopter frame held up during the workshop build', caption: 'Workshop build · bare airframe and motors',
+      },
     ],
   },
   {
     logo: '/logos/anduril.png',
     title: 'Anduril AI Grand Prix',
     subtitle: 'autonomous drone racing · cleared round 1',
-    description: 'Built a GPS-denied vision and control stack for Anduril’s autonomous drone-racing competition using OpenCV, IMU guidance, and a racing-line controller. Advanced past Round 1 with no crashes in the evaluated runs.',
+    description: 'Built a GPS-denied perception and control stack for Anduril’s autonomous drone-racing competition: OpenCV gate detection and PnP pose from a 30 Hz FPV camera, a 400 Hz gate-relative state estimate, and a 50 to 60 Hz control loop running a gated PPO policy. Cleared Round 1 at about 7 m/s with zero crashes.',
+    stats: [
+      { value: '100%', label: 'easy-course completion' },
+      { value: '88%', label: 'medium-course completion' },
+      { value: '62%', label: 'hard-course completion' },
+    ],
     links: [{ label: 'ai grand prix', href: 'https://www.anduril.com/news/anduril-launches-the-ai-grand-prix-a-global-autonomous-drone-race' }],
+    media: [{
+      src: '/media/projects/anduril-gate-view.jpg', width: 1920, height: 720, alt: 'Gate detections overlaid on the racing view in Anduril’s simulator', caption: 'Gate detection in Anduril’s racing simulator',
+    }],
   },
   {
     logo: '/logos/nmcad.png',
     title: 'NMCAD Lab',
     subtitle: 'aerospace materials research · IISc',
-    description: 'Developed a k-nearest-neighbor analyzer for syntactic foam, a lightweight composite used in aerospace and marine structures, and rebuilt the lab website during a research internship at the Indian Institute of Science.',
+    description: 'Research intern under Prof. Dineshkumar Harursampath in the aerospace department of the Indian Institute of Science while still in high school. Built a Python kNN model on syntactic-foam impact data that groups samples by filler fraction, evaluates absorbed energy and coefficient of restitution, and flags nonphysical predictions such as a COR above 1. Also built a data-entry interface and helped rebuild the lab website.',
     links: [],
+    media: [
+      {
+        src: '/media/projects/nmcad-impact-data.jpg', width: 2048, height: 1199, alt: 'Plots of absorbed energy and coefficient of restitution against impact energy by filler fraction', caption: 'Syntactic-foam impact data by filler fraction',
+      },
+      {
+        src: '/media/projects/nmcad-interface.jpg', width: 1541, height: 901, alt: 'Web interface flagging a data point whose coefficient of restitution is not physical', caption: 'Interface flagging a nonphysical COR prediction',
+      },
+    ],
   },
 ];
 
@@ -133,8 +144,8 @@ const experience: CardData[] = [
   {
     logo: '/logos/spacexsi.jpg',
     title: 'SpaceXSI',
-    subtitle: 'AI developer community lead · UIUC',
-    description: 'Representing UIUC in SpaceXSI’s campus program through developer workshops, hackathons, build nights, and student collaborations.',
+    subtitle: '1 of 40 campus leads · UIUC',
+    description: 'Selected for SpaceXSI’s campus program in a cohort drawn from 20 top US universities. Ran hands-on technical workshops, hackathons and build nights at UIUC for students building with AI.',
     links: [{ label: 'role announcement', href: 'https://x.com/aabisbuilds/status/2091614481860231402' }],
   },
   {
@@ -344,9 +355,6 @@ const projects: CardData[] = [
       { label: 'open app', href: 'https://saltanalysis.com' },
       { label: 'source code', href: 'https://github.com/GitBolt/saltanalysis' },
     ],
-    media: [{
-      src: '/media/projects/salt-analysis.jpg', width: 1600, height: 840, alt: 'Salt Analysis interactive chemistry workflow', caption: 'Salt Analysis interactive workflow',
-    }],
   },
   {
     logo: '/logos/soltrek.png',
@@ -385,15 +393,6 @@ const Index: NextPage = function Index() {
               <span>UIUC</span>
             </a>
           </p>
-          <a
-            className={styles.portfolioLink}
-            href="/engineering-portfolio.pdf"
-            target="_blank"
-            rel="noreferrer"
-          >
-            engineering portfolio
-            <Arrow />
-          </a>
         </div>
 
         <section className={styles.section} aria-labelledby="aerospace-heading">
