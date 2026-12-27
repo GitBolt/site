@@ -267,7 +267,6 @@ const projects: CardData[] = [
     subtitle: 'Apple Swift Student Challenge winner',
     description: 'Built an interactive app explaining asymmetric encryption after learning Swift from scratch in four days, developing remotely on a friend\'s Mac over TeamViewer.',
     links: [
-      { label: 'winner profile', href: 'https://www.wwdcscholars.com/s/19C9A545-D5DF-451B-963D-382EC0AFE370/2023' },
       { label: 'source code', href: 'https://github.com/GitBolt/AsymmED' },
     ],
     media: [
@@ -303,13 +302,6 @@ const projects: CardData[] = [
       caption: 'Live competition floor · first Superteam CTF · 5 sec',
       href: 'https://x.com/aabisbuilds/status/1948962210811687093',
     }],
-  },
-  {
-    logo: '/logos/catwatch.png',
-    title: 'CatWatch',
-    subtitle: 'drone inspection toolkit · HackIllinois',
-    description: 'Built a Python toolkit for drone and camera-based industrial inspection at HackIllinois, combining real-time vision models with damaged-part detection and a 3D defect viewer.',
-    links: [{ label: 'source code', href: 'https://github.com/GitBolt/catwatch' }],
   },
   {
     logo: '/logos/mbc.png',
@@ -349,8 +341,8 @@ const projects: CardData[] = [
   {
     logo: '/logos/salt-36.png',
     title: 'Salt Analysis',
-    subtitle: 'chemistry lab tool · ~100 daily users',
-    description: 'Turned the qualitative salt-analysis flowchart into a guided interactive workflow for chemistry labs. ~100 daily unique users and 23,000+ page views across 102 countries.',
+    subtitle: 'chemistry lab tool · 30k+ students',
+    description: 'Turned the qualitative salt-analysis flowchart into an interactive lab, exam simulator, and reference for chemistry students. 30,000+ unique users across 132 countries (~160/day, 3.7× YoY).',
     links: [
       { label: 'open app', href: 'https://saltanalysis.com' },
       { label: 'source code', href: 'https://github.com/GitBolt/saltanalysis' },
